@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e0d1b">
 <title>陀螺計分板</title>
-<!-- 📌 iPhone 桌面 App 圖示：它會去抓您上傳到 GitHub 的 custom-icon.png 照片 --> <link rel="apple-touch-icon" href="custom-icon.png">
-<link rel="icon" type="image/png" href="custom-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
 /* Layout: home list -> event page (roster/draw, now playing, ranking, mirrored bracket) -> fullscreen scoreboard overlay with giant green/red scores */
@@ -166,14 +164,14 @@ h1,h2,h3,p{margin:0}
 .pn.win{background:linear-gradient(180deg,rgba(59,224,140,.12),rgba(59,224,140,.02))}
 .pn.lose{background:linear-gradient(180deg,rgba(255,91,105,.12),rgba(255,91,105,.02))}
 .pn-n{display:flex;flex-direction:column;align-items:center;gap:0;min-width:0}
-.pn-n b{max-width:100%;font-size:clamp(36px,9vw,72px);font-weight:700;line-height:1.1;text-align:center;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#fff}
+.pn-n b{max-width:100%;font-size:clamp(30px,8vw,64px);font-weight:700;line-height:1.1;text-align:center;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#fff}
 @media (min-aspect-ratio:1/1){.pn-n b{font-size:clamp(32px,5.4vw,72px)}}
 .pn-n small{font:600 20px var(--font-num);color:var(--muted)}
-.num{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;font:800 clamp(6rem,min(42vw,30vh),19rem)/.9 var(--font-num);font-variant-numeric:tabular-nums;color:var(--tie)}
-@media (min-aspect-ratio:1/1){.num{font-size:clamp(6rem,min(30vw,56vh),22rem)}}
+.num{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;font:800 clamp(4.5rem,min(32vw,19vh),15rem)/.9 var(--font-num);font-variant-numeric:tabular-nums;color:var(--tie)}
+@media (min-aspect-ratio:1/1){.num{font-size:clamp(5rem,min(26vw,46vh),20rem)}}
 .pn.win .num{color:var(--green);text-shadow:0 0 40px rgba(59,224,140,.35)}
 .pn.lose .num{color:var(--red);text-shadow:0 0 40px rgba(255,91,105,.3)}
-.pts{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:8px}
+.pts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .pts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:68px;padding:4px 6px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);line-height:1.15}
 .pts button b{font:800 34px/1 var(--font-num)}
 .pts button small{font-size:14px;color:var(--muted)}
@@ -195,6 +193,21 @@ h1,h2,h3,p{margin:0}
 .cele .nx{margin-top:10px}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
 .brand b{white-space:nowrap}#mute{white-space:nowrap}@media (max-width:520px){.brand span span{display:none}.brand b{font-size:22px}.bar .btn.sm{padding:0 12px}}
+.flt{min-height:52px;border-radius:14px;border:1px solid #7a2f3a;background:transparent;color:var(--red);font-size:18px;font-weight:700}
+.flt.on{background:rgba(255,91,105,.18)}
+.flt:disabled{opacity:.3;cursor:not-allowed}
+.note{padding:9px 14px;text-align:center;background:#2a2108;border-bottom:1px solid var(--gold-dim);color:var(--gold);font-size:16px;font-weight:700}
+.hist{display:flex;gap:8px;overflow-x:auto;padding:8px 14px;border-bottom:1px solid var(--line)}
+.hc{flex:none;padding:3px 12px;border-radius:99px;border:1px solid var(--line);font-size:16px;white-space:nowrap}
+.hc.ha{border-color:var(--violet)} .hc.hb{border-color:var(--gold-dim)}
+@media (orientation:portrait){
+.pn{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n num" "pts pts" "flt flt";align-items:center;align-content:space-between;gap:6px 10px}
+.pn-n{grid-area:n;align-items:flex-start}
+.pn-n b{text-align:left;font-size:clamp(30px,9.5vw,60px)}
+.num{grid-area:num;flex:none;font-size:clamp(4.5rem,min(30vw,14vh),11rem)}
+.pts{grid-area:pts}.pts button{min-height:56px}
+.flt{grid-area:flt;min-height:46px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -237,7 +250,7 @@ function compute(ev){
       var id='r'+r+'m'+i,rr=res[id]||{},a,b,bye=false;
       if(r===1){a=P[order[2*i]-1]||null;b=P[order[2*i+1]-1]||null;bye=!a||!b;}
       else{a=winnerOf(M['r'+(r-1)+'m'+(2*i)]);b=winnerOf(M['r'+(r-1)+'m'+(2*i+1)]);}
-      var m={id:id,r:r,i:i,k:k,a:a,b:b,bye:bye,sa:rr.sa|0,sb:rr.sb|0,w:null,side:r===k?'C':(i<cnt/2?'L':'R')};
+      var m={id:id,r:r,i:i,k:k,a:a,b:b,bye:bye,sa:rr.sa|0,sb:rr.sb|0,log:rr.log||[],fa:rr.fa|0,fb:rr.fb|0,w:null,side:r===k?'C':(i<cnt/2?'L':'R')};
       fin(m,rr);M[id]=m;byRound[r].push(m);
     }
   }
@@ -248,7 +261,7 @@ function compute(ev){
     var l0=loser(s0),l1=loser(s1);
     if(l0!==null&&l1!==null){
       var rr3=res.third||{};
-      third={id:'third',r:k,i:0,k:k,a:l0||null,b:l1||null,bye:false,sa:rr3.sa|0,sb:rr3.sb|0,w:null,side:'C'};
+      third={id:'third',r:k,i:0,k:k,a:l0||null,b:l1||null,bye:false,sa:rr3.sa|0,sb:rr3.sb|0,log:rr3.log||[],fa:rr3.fa|0,fb:rr3.fb|0,w:null,side:'C'};
       fin(third,rr3);
     }else thirdDirect=(l0===null)?l1:l0;
   }
@@ -342,6 +355,7 @@ function tone(f,t0,dur,type,vol){
   g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(vol||0.15,s+0.01);g.gain.exponentialRampToValueAtTime(0.0001,s+dur);
   o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+dur+0.03);
 }
+var FIN={X:{n:'極限',p:3},O:{n:'擊飛',p:2},B:{n:'爆裂',p:2},S:{n:'迴轉',p:1}};
 function sfxClick(){tone(700,0,0.05,'square',0.05);}
 function sfxScore(d){
   try{if(navigator.vibrate)navigator.vibrate(d>0?20:10);}catch(e){}
@@ -550,13 +564,12 @@ function renderOverlay(r){
   var st=function(side){var p=side==='a'?m.a:m.b;if(m.done)return m.w===p.id?'win':'lose';return lead===null?'tie':(lead===side?'win':'lose');};
   var dis=(!editable||m.done)?' disabled':'';
   var panel=function(side){
-    var p=side==='a'?m.a:m.b,s=side==='a'?m.sa:m.sb;
+    var p=side==='a'?m.a:m.b,s=side==='a'?m.sa:m.sb,fn=side==='a'?m.fa:m.fb;
+    var btn=function(t,pts,lbl){return '<button data-act="pt" data-side="'+side+'" data-t="'+t+'"'+dis+'><b>+'+pts+'</b><small>'+lbl+'</small></button>';};
     return '<section class="pn '+st(side)+'"><div class="pn-n"><small>#'+p.seed+'</small><b>'+esc(p.name)+'</b></div>'
       +'<div class="num" aria-live="polite" aria-label="'+esc(p.name)+' '+s+' 分">'+s+'</div>'
-      +'<div class="pts"><button data-act="score" data-side="'+side+'" data-d="1"'+dis+'><b>+1</b><small>旋轉終結</small></button>'
-      +'<button data-act="score" data-side="'+side+'" data-d="2"'+dis+'><b>+2</b><small>越界／爆裂</small></button>'
-      +'<button data-act="score" data-side="'+side+'" data-d="3"'+dis+'><b>+3</b><small>極限終結</small></button>'
-      +'<button class="minus" data-act="score" data-side="'+side+'" data-d="-1"'+dis+' aria-label="減 1 分"><b>−1</b></button></div></section>';
+      +'<div class="pts">'+btn('X',3,'極限')+btn('O',2,'擊飛')+btn('B',2,'爆裂')+btn('S',1,'迴轉')+'</div>'
+      +'<button class="flt'+(fn?' on':'')+'" data-act="fault" data-side="'+side+'"'+dis+'>發射失誤　'+fn+' / 2</button></section>';
   };
   var reached=m.sa>=target||m.sb>=target,foot='';
   var nameOf=function(side){return esc((side==='a'?m.a:m.b).name);};
@@ -569,12 +582,16 @@ function renderOverlay(r){
     var ws=m.sa>=target?'a':'b';
     foot='<button class="btn gold" data-act="confirm" data-side="'+ws+'">確認 '+nameOf(ws)+' 晉級</button><button class="btn ghost sm" data-act="reset-m" data-m="'+m.id+'">比分歸零</button>';
   }else{
-    foot='<span class="msg muted">先取 '+target+' 分獲勝，達標自動晉級</span>'
-      +(lead?'<button class="btn ghost sm" data-act="confirm" data-side="'+lead+'">提前結束，'+nameOf(lead)+' 晉級</button>':'')
+    foot='<span class="msg muted">先取 '+target+' 分獲勝</span>'
+      +((m.log&&m.log.length||m.fa||m.fb)?'<button class="btn ghost sm" data-act="undo-last" data-m="'+m.id+'">'+ICON.undo+'撤銷上一筆</button>':'')
+      +(lead?'<button class="btn ghost sm" data-act="confirm" data-side="'+lead+'">判 '+nameOf(lead)+' 勝</button>':'')
       +((m.sa+m.sb)?'<button class="btn ghost sm" data-act="reset-m" data-m="'+m.id+'">比分歸零</button>':'');
   }
-  var h='<div class="ov-top"><button class="icon" data-act="close-ov" aria-label="關閉計分板">'+ICON.close+'</button><div class="ttl"><b>第'+m.num+'場　'+esc(m.a.name)+' vs '+esc(m.b.name)+'</b><span>'+(m.id==='third'?'第三名決定戰':roundName(m.r,m.k,C.S))+'・先取 '+target+' 分</span></div></div>'
-    +'<div class="panels">'+panel('a')+panel('b')+'</div><div class="ov-foot">'+foot+'</div>';
+  var log=m.log||[],rd=log.length+1;
+  var note=(!m.done&&log.length&&log.length%3===0)?'<div class="note">已打 '+log.length+' 回合沒分出勝負，請雙方重新排列出戰順序</div>':'';
+  var hist=log.length?'<div class="hist">'+log.map(function(e,i){var nm=(e.s==='a'?m.a:m.b).name;return '<span class="hc '+(e.s==='a'?'ha':'hb')+'">'+(i+1)+'. '+esc(nm)+' '+(e.t==='F'?'對手發射失誤':FIN[e.t].n)+' +'+e.p+'</span>';}).join('')+'</div>':'';
+  var h='<div class="ov-top"><button class="icon" data-act="close-ov" aria-label="關閉計分板">'+ICON.close+'</button><div class="ttl"><b>第'+m.num+'場　'+esc(m.a.name)+' vs '+esc(m.b.name)+'</b><span>'+(m.id==='third'?'第三名決定戰':roundName(m.r,m.k,C.S))+'・'+(m.done?'已結束':'第 '+rd+' 回合')+'・先取 '+target+' 分</span></div></div>'
+    +note+hist+'<div class="panels">'+panel('a')+panel('b')+'</div><div class="ov-foot">'+foot+'</div>';
   if(ov.hidden){ov.hidden=false;}
   setHTML(ov,h);
 }
@@ -605,14 +622,31 @@ function doDraw(){
   patch(id,{matches:null});
   patch(id,{players:ps,size:pow2(ps.length),drawn:true,matches:{}});
 }
-function setScore(mid,side,d){
-  var id=evId(),ev=events[id];if(!ev)return;var C=compute(ev);if(!C)return;
-  var m=mid==='third'?C.third:C.M[mid];if(!m||!m.ready||m.done)return;
-  var key=side==='a'?'sa':'sb',v=Math.max(0,Math.min(99,(side==='a'?m.sa:m.sb)+d));
-  var o={};o[key]=v;
-  if(d>0&&v>=(ev.target||4)){finishMatch(mid,side,o);return;}
-  sfxScore(d);
-  var mm={};mm[mid]=o;patch(id,{matches:mm});
+function curMatch(mid){
+  var id=evId(),ev=events[id];if(!ev)return null;var C=compute(ev);if(!C)return null;
+  var m=mid==='third'?C.third:C.M[mid];
+  return (m&&m.ready&&!m.done)?{id:id,ev:ev,C:C,m:m}:null;
+}
+function addPoint(mid,side,type){
+  var g=curMatch(mid);if(!g)return;var m=g.m;
+  var pts=type==='F'?1:FIN[type].p,key=side==='a'?'sa':'sb',v=Math.min(99,m[key]+pts);
+  var o={log:(m.log||[]).concat([{s:side,t:type,p:pts}]),fa:0,fb:0};o[key]=v;
+  if(v>=(g.ev.target||4)){finishMatch(mid,side,o);return;}
+  sfxScore(pts);
+  var mm={};mm[mid]=o;patch(g.id,{matches:mm});
+}
+function addFault(mid,side){
+  var g=curMatch(mid);if(!g)return;var m=g.m,n=(side==='a'?m.fa:m.fb)+1;
+  if(n>=2){toast('發射失誤累計 2 次，對手得 1 分，該回合重來');addPoint(mid,side==='a'?'b':'a','F');return;}
+  tone(240,0,0.18,'sawtooth',0.12);
+  var o={};o[side==='a'?'fa':'fb']=n;var mm={};mm[mid]=o;patch(g.id,{matches:mm});
+}
+function undoLast(mid){
+  var g=curMatch(mid);if(!g)return;var m=g.m,log=m.log||[];
+  var o={fa:0,fb:0};
+  if(log.length){var e=log[log.length-1],key=e.s==='a'?'sa':'sb';o.log=log.slice(0,-1);o[key]=Math.max(0,m[key]-e.p);}
+  else if(!m.fa&&!m.fb)return;
+  sfxClick();var mm={};mm[mid]=o;patch(g.id,{matches:mm});
 }
 function finishMatch(mid,side,extra){
   var id=evId(),ev=events[id];if(!ev)return;var C=compute(ev);if(!C)return;
@@ -642,7 +676,10 @@ function afterCele(){
 function undoMatch(mid,reset){
   var id=evId(),ev=events[id];if(!ev)return;var C=compute(ev);
   var m=mid==='third'?C.third:C.M[mid];if(!m||!canUndo(C,m)){toast('後面的對戰已經開始，無法退回');return;}
-  var o={w:null};if(reset){o.sa=0;o.sb=0;}var mm={};mm[mid]=o;patch(id,{matches:mm});
+  var o={w:null,fa:0,fb:0},log=m.log||[];
+  if(reset){o.sa=0;o.sb=0;o.log=[];}
+  else if(log.length){var e=log[log.length-1],key=e.s==='a'?'sa':'sb';o.log=log.slice(0,-1);o[key]=Math.max(0,m[key]-e.p);}
+  var mm={};mm[mid]=o;patch(id,{matches:mm});
 }
 function copyText(t){
   var fb=function(){var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);toast(ok?'已複製得獎名單':'請長按選取後手動複製');};
@@ -652,7 +689,7 @@ function copyText(t){
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   var a=b.dataset.act,id=evId();
-  if(a!=='score'&&a!=='confirm'&&a!=='mute')sfxClick();
+  if(a!=='pt'&&a!=='fault'&&a!=='undo-last'&&a!=='confirm'&&a!=='mute')sfxClick();
   if(a==='home'){overlayId=null;location.hash='home';}
   else if(a==='open-event')location.hash='t-'+b.dataset.id;
   else if(a==='new'){var n=($('#newname').value||'').trim()||(today()+' 快打');createEvent(n.slice(0,30));}
@@ -667,7 +704,9 @@ document.addEventListener('click',function(e){
   else if(a==='rename-save'){var v=($('#rename').value||'').trim();renaming=false;if(v)patch(id,{name:v.slice(0,30)});else render();}
   else if(a==='open-match'){overlayId=b.dataset.m;render();}
   else if(a==='close-ov'){overlayId=null;render();}
-  else if(a==='score')setScore(overlayId,b.dataset.side,parseInt(b.dataset.d,10));
+  else if(a==='pt')addPoint(overlayId,b.dataset.side,b.dataset.t);
+  else if(a==='fault')addFault(overlayId,b.dataset.side);
+  else if(a==='undo-last')undoLast(overlayId);
   else if(a==='confirm')finishMatch(overlayId,b.dataset.side);
   else if(a==='skip-cele')afterCele();
   else if(a==='mute'){muted=!muted;try{localStorage.setItem('beyscore.mute',muted?'1':'0');}catch(x){}setMute();sfxClick();}
